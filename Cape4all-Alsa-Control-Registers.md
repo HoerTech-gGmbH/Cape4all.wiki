@@ -188,7 +188,7 @@ amixer cset name="C0 Capture Switch" ,1
 ## Example for setting an INT value without left shifting
 Suppose you want to set the RINPG value of codec C2 to -3dB using the INT value method. This is your workflow:
 1. Find the description of RINPG in the data sheet https://www.analog.com/media/en/technical-documentation/data-sheets/ADAU1761.pdf. It is the "Gain for a right channel single-ended input from the RINP pin, input to Mixer 2".  It is located in the 3 bits [6:4] of the register at 0x400C.
-2. Find the necessary bit pattern that you need to set these bits to. The data sheet shows that -3dB corresponds to bit pattern: 100 (Set Bit 6 to one, Bits 5 and 4 to zero).
+2. Find the necessary bit pattern that you need to set these bits to. The data sheet shows that -3dB corresponds to bit pattern: 100 (Set bit 6 to one, set bits 5 and 4 to zero).
 3. Translate the bit pattern to an int. binary number "100" has value 4 (= `0*1 + 0*2 + 1*4`).
     * If you were the driver you would need to left shift this value 4 by four bits, so that you are actually setting Bits 4-6 and not Bits 0-2. You would also take care not to alter the values of the other bits in the same byte.
     * But when using amixer, then **you are not responsible for the left shift** nor for caring about the other bits in the same byte. The alsa driver will take care of this for you.
@@ -197,5 +197,7 @@ Suppose you want to set the RINPG value of codec C2 to -3dB using the INT value 
     * The simple name is "Input 3". The card control name is "Input 3 Capture Volume"
     * Notice that this is is not mapped as a stereo control, but as a single-channel control: Column C of our table contains a "1".
 5. Set this value with amixer set or amixer cset:
-`amixer set "C2 Input 3" -- 4`
-`amixer cset "C2 Input 3 Capture Volume" -- 4`
+```
+amixer set "C2 Input 3" -- 4
+amixer cset "C2 Input 3 Capture Volume" -- 4
+```
